@@ -26,7 +26,7 @@ const INLINE_KEY_MAP = {
 };
 
 // <strong><em>aa<em>bb<em></strong>
-const applyMarkForInlineItem = (result, item, textNode = {}) => {
+const applyMarkForInlineItem = (result, item, textNode = {}, allowInlineFormula = false) => {
   const { type, children, value } = item;
 
   if (type === LINK) {
@@ -101,6 +101,18 @@ const applyMarkForInlineItem = (result, item, textNode = {}) => {
     return;
   }
 
+  if (type === 'inlineMath' && allowInlineFormula) {
+    result.push([
+      generateDefaultText(),
+      {
+        ...transformMath(item),
+        inline: true,
+      },
+      generateDefaultText(),
+    ]);
+    return result;
+  }
+
   if (type === 'linkReference') {
     textNode['type'] = LINK_REFERENCE;
     textNode['identifier'] = item.identifier;
@@ -131,18 +143,18 @@ const applyMarkForInlineItem = (result, item, textNode = {}) => {
 
   textNode[attr_key] = true;
   children.forEach(item => {
-    applyMarkForInlineItem(result, item, { ...textNode });
+    applyMarkForInlineItem(result, item, { ...textNode }, allowInlineFormula);
   });
 };
 
-const transformNodeWithInlineChildren = (node) => {
+const transformNodeWithInlineChildren = (node, allowInlineFormula = false) => {
   const { children } = node;
   const defaultChildren = [generateDefaultText()];
   if (!children || !Array.isArray(children) || children.length === 0) {
     return defaultChildren;
   }
   const result = [];
-  children.forEach(item => applyMarkForInlineItem(result, item));
+  children.forEach(item => applyMarkForInlineItem(result, item, {}, allowInlineFormula));
   return result.flat();
 };
 
@@ -156,11 +168,11 @@ export const transformHeader = (node) => {
   };
 };
 
-export const transformParagraph = (node) => {
+export const transformParagraph = (node, allowInlineFormula = true) => {
   return {
     id: slugid.nice(),
     type: PARAGRAPH,
-    children: transformNodeWithInlineChildren(node),
+    children: transformNodeWithInlineChildren(node, allowInlineFormula),
   };
 };
 
@@ -215,7 +227,7 @@ export const transformListItem = (node) => {
         const hasParent = true;
         return transformList(child, hasParent);
       } else if (child.type === 'heading') {
-        return transformParagraph(child);
+        return transformParagraph(child, false);
       } else if (child.type === 'html') { // patch
         return transformBlockHtml(child);
       } else if (child.type === 'thematicBreak') { // patch

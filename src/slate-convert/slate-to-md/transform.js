@@ -7,7 +7,13 @@ const formatInlineChildren = (children) => {
     if (index === 0) return [item];
     let prev = ret[ret.length - 1];
 
-    if (prev.type === item.type && item.type === 'text'){
+    if (prev.type === 'inlineMath' && item.type === 'inlineMath') {
+      // Keep adjacent dollar delimiters from being parsed as one formula.
+      ret.push(generateDefaultText('\u200B'), item);
+    } else if (prev.type === 'text' && item.type === 'inlineMath' && prev.value === '' && ret[ret.length - 2]?.type === 'inlineMath') {
+      prev.value = '\u200B';
+      ret.push(item);
+    } else if (prev.type === item.type && item.type === 'text'){
       prev.value = prev.value + item.value;
     } else if (prev.type === item.type && item.type === 'strong'){
       const prevChild = prev.children[0];
@@ -127,6 +133,11 @@ const transformInlineChildren = (result, item) => {
 
   if (item.type && item.type === 'html') {
     result.push(item);
+    return result;
+  }
+
+  if (item.type && item.type === 'formula' && item.inline) {
+    result.push(transformFormula(item));
     return result;
   }
 
@@ -315,7 +326,7 @@ const transformCodeBlock = (node) => {
 const transformFormula = (node) => {
   const data = node.data;
   return {
-    type: 'math',
+    type: node.inline ? 'inlineMath' : 'math',
     value: data.formula,
   };
 };
