@@ -10,6 +10,7 @@ const InsertElementDialog = ({ editor }) => {
   const [dialogType, setDialogType] = useState('');
   const [isOpenLinkModal, setIsOpenLinkModal] = useState(false);
   const [formula, setFormula] = useState('');
+  const [formulaElement, setFormulaElement] = useState(null);
   const [linkInfo, setLinkInfo] = useState({ linkTitle: '', linkUrl: '' });
 
   const toggleDialog = useCallback(({ type }) => {
@@ -27,6 +28,8 @@ const InsertElementDialog = ({ editor }) => {
     if (formulaElement) {
       const { formula } = formulaElement.data || {};
       setFormula(formula);
+      setFormulaElement(formulaElement);
+      setDialogType(ELementTypes.FORMULA);
       setIsOpenLinkModal(true);
     }
   }, []);
@@ -48,6 +51,7 @@ const InsertElementDialog = ({ editor }) => {
     }
     if (dialogType === ELementTypes.FORMULA) {
       setFormula('');
+      setFormulaElement(null);
     }
   }, [dialogType]);
 
@@ -66,6 +70,7 @@ const InsertElementDialog = ({ editor }) => {
         onCloseModal={onCloseModal}
         editor={editor}
         formula={formula}
+        formulaElement={formulaElement}
       />
     ));
   } else {
