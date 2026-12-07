@@ -50,3 +50,9 @@
   margin-right: 10px;
   vertical-align: 1px;
 }
+
+.sf-dropdown-menu .sf-dropdown-menu-item.disabled,
+.sf-dropdown-menu .sf-dropdown-menu-item.disabled .sf-dropdown-item-content-icon {
+  color: #c2c2c2;
+  cursor: default;
+}

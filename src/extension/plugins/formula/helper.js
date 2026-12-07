@@ -30,6 +30,7 @@ export const isMenuDisabled = (editor, readonly = false) => {
       ELementTypes.LIST_ITEM,
       ELementTypes.UNORDERED_LIST,
       ELementTypes.ORDERED_LIST,
+      ELementTypes.CHECK_LIST_ITEM,
     ];
     if (unSupportTypes.includes(type)) return true;
     return false;
