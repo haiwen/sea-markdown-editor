@@ -10,13 +10,97 @@
   margin: 0;
 }
 
+.sf-block-formula {
+  position: relative;
+}
+
+.sf-inline-formula,
+.sf-inline-formula.sf-selected-formula {
+  position: relative;
+  display: inline-block;
+}
+
+.sf-inline-formula.sf-formula-space-start {
+  margin-inline-start: 0.25em;
+}
+
+.sf-inline-formula.sf-formula-space-end {
+  margin-inline-end: 0.25em;
+}
+
 .formula-dialog-wrapper .form-check-label {
-  margin-bottom: 4px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.formula-dialog-wrapper .formula-style-toggle {
+  cursor: pointer;
+}
+
+.formula-dialog-wrapper .formula-style-toggle .icon-drop-down {
+  color: #666;
+  font-size: 12px;
+}
+
+.formula-dialog-wrapper .formula-style-menu {
+  margin-top: 4px;
+  padding: 8px;
+  background-color: #fff;
+  border: 1px solid rgba(0, 40, 100, 0.12);
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.formula-dialog-wrapper .formula-style-menu .formula-style-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px;
+  border-radius: 4px;
+  color: #212529;
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.formula-dialog-wrapper .formula-style-menu .formula-style-item:hover,
+.formula-dialog-wrapper .formula-style-menu .formula-style-item:focus,
+.formula-dialog-wrapper .formula-style-menu .formula-style-item:active {
+  background-color: #f5f5f5;
+  color: #212529;
+}
+
+.formula-dialog-wrapper .formula-style-menu .formula-style-item .icon-check-mark {
+  color: #666;
+  font-size: 12px;
+}
+
+.formula-dialog-wrapper textarea.form-control.is-invalid {
+  background-image: none;
+  padding-right: 0.75rem;
+}
+
+.formula-dialog-wrapper .formula-inline-tip {
+  padding: 6px 0;
+  color: #666;
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.formula-dialog-wrapper .formula-inline-error {
+  color: #cd201f;
 }
 
 .formula-dialog-wrapper .formula-preview {
-  padding: 10px;
-  border: 2px dashed #ebebeb;
-  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: safe center;
+  min-height: 80px;
+  padding: 12px 16px;
+  border-radius: 4px;
+  background-color: #F9F9F9;
   overflow-x: auto;
+}
+
+.formula-dialog-wrapper .formula-preview-empty {
+  color: #868E96;
 }

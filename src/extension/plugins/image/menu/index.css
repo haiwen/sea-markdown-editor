@@ -30,7 +30,7 @@
 }
 
 .sf-sub-dropdown-menu:hover,
-.sf-dropdown-menu .sf-dropdown-menu-item:hover {
+.sf-dropdown-menu .sf-dropdown-menu-item:not(.disabled):hover {
   background-color: rgb(245, 245, 245);
   cursor: pointer;
 }

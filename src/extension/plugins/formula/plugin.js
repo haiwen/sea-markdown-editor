@@ -3,9 +3,13 @@ import { ELementTypes } from '../../constants';
 import { generateEmptyElement, isLastNode } from '../../core';
 
 const withFormula = (editor) => {
-  const { isVoid, normalizeNode } = editor;
+  const { isInline, isVoid, normalizeNode } = editor;
   const newEditor = editor;
 
+  newEditor.isInline = element => {
+    if (element.type === ELementTypes.FORMULA && element.inline) return true;
+    return isInline(element);
+  };
 
   newEditor.isVoid = (element) => {
     const { type } = element;
