@@ -2,7 +2,7 @@ import { Editor, Text, Path, Span, Element, Node, Range } from 'slate';
 import { ReactEditor } from 'slate-react';
 import slugid from 'slugid';
 import { match } from '../utils';
-import { COLUMN, IMAGE, LINK } from '../../constants/element-types';
+import { COLUMN, FORMULA, IMAGE, LINK } from '../../constants/element-types';
 
 // options
 export const getQueryOptions = (editor, options) => {
@@ -451,6 +451,8 @@ export const getInlineNodes = (node) => {
   if (node.type === LINK) return [node];
   // column
   if (node.type === COLUMN) return [node];
+  // inline formula
+  if (node.type === FORMULA && node.inline) return [node];
 
   const { children } = node;
   const defaultNode = { id: slugid.nice(), text: '' };
@@ -465,7 +467,9 @@ export const getInlineNodes = (node) => {
     if (item.type === LINK) return item;
     // column
     if (item.type === COLUMN) return item;
-    return getInlineNodes(node);
+    // inline formula
+    if (item.type === FORMULA && item.inline) return item;
+    return getInlineNodes(item);
   });
   return result.flat();
 };
