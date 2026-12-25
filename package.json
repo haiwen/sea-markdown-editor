@@ -122,6 +122,15 @@
     "@tootallnate/once": "3.0.1",
     "speech-rule-engine": {
       "@xmldom/xmldom": "0.9.12"
+    },
+    "jsdom": {
+      "parse5": "^8.1.1"
+    },
+    "@types/jsdom": {
+      "parse5": "^8.1.1"
+    },
+    "svgo": {
+      "css-select": "^7.0.0"
     }
   }
 }
